@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Drone</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1e3a8a;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Edit Drone Details</h2>
+
+    <form method="POST">
+
+        <label>Drone Name</label>
+        <input type="text" name="name"
+               value="{{ drone.name }}" required>
+
+        <label>Drone Model</label>
+        <input type="text" name="model"
+               value="{{ drone.model or '' }}" required>
+
+        <label>Battery Percentage</label>
+        <input type="number" name="battery"
+               min="0" max="100"
+               value="{{ drone.battery }}" required>
+
+        <label>Drone Status</label>
+        <select name="status" required>
+            <option value="Active"
+                {% if drone.status == 'Active' %}selected{% endif %}>
+                Active
+            </option>
+
+            <option value="Standby"
+                {% if drone.status == 'Standby' %}selected{% endif %}>
+                Standby
+            </option>
+
+            <option value="Maintenance"
+                {% if drone.status == 'Maintenance' %}selected{% endif %}>
+                Maintenance
+            </option>
+        </select>
+
+        <button type="submit">Update Drone</button>
+
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Drone</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1e3a8a;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Add New Drone</h2>
+
+        <form method="POST">
+
+            <label>Drone Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter drone name" required>
+
+            <label>Drone Model</label>
+            <input type="text" name="model"
+                   placeholder="Enter model" required>
+
+            <label>Battery Percentage</label>
+            <input type="number" name="battery"
+                   min="0" max="100" required>
+
+            <label>Drone Status</label>
+            <select name="status" required>
+                <option value="Active">Active</option>
+                <option value="Standby">Standby</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+
+            <button type="submit">Save Drone</button>
+
+        </form>
+    </div>
+</body>
+</html>

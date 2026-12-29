@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight History | Drone AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .history-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        .history-card table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-card th,
+        .history-card td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .completed {
+            color: #16a34a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🚁 DRONE AI</h2>
+    <a href="/">Dashboard</a>
+    <a href="/drones">Drone Management</a>
+    <a href="/monitoring">Live Monitoring</a>
+    <a href="/gps">GPS Tracking</a>
+    <a href="/ai-detection">AI Detection</a>
+    <a href="/battery">Battery Status</a>
+    <a href="/flight-history">Flight History</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Flight History</h1>
+            <p>Drone Flight Records Management</p>
+        </div>
+        <div class="system-status">● System Online</div>
+    </header>
+
+    <div class="welcome">
+        <h2>Flight Records Overview</h2>
+        <p>View previous drone flight activities.</p>
+    </div>
+
+    <div class="history-card">
+
+        <h2>Recent Flights</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Flight ID</th>
+                    <th>Drone Name</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for flight in flights %}
+                <tr>
+                    <td>{{ flight.id }}</td>
+                    <td>{{ flight.drone }}</td>
+                    <td>{{ flight.date }}</td>
+                    <td>{{ flight.duration }}</td>
+                    <td class="completed">{{ flight.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <br>
+    <a href="/">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

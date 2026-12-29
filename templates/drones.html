@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🚁 DRONE AI</h2>
+    <a href="/">Dashboard</a>
+    <a href="/drones">Drone Management</a>
+    <a href="/monitoring">Live Monitoring</a>
+    <a href="/gps">GPS Tracking</a>
+    <a href="/ai-detection">AI Detection</a>
+    <a href="#">Battery Status</a>
+    <a href="#">Flight History</a>
+    <a href="#">Reports</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Drone Management</h1>
+            <p>Manage and monitor your drone fleet</p>
+        </div>
+        <div class="system-status">● System Online</div>
+    </header>
+
+    <div class="welcome">
+        <h2>Drone Fleet Management Center</h2>
+        <p>View all registered drones and their current status.</p>
+    </div>
+
+    <div class="section">
+        <h2>All Registered Drones</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Drone ID</th>
+                    <th>Model</th>
+                    <th>Battery</th>
+                    <th>Altitude</th>
+                    <th>Speed</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for drone in drones %}
+                <tr>
+                    <td>{{ drone.name }}</td>
+                    <td>{{ drone.model }}</td>
+                    <td>{{ drone.battery }}%</td>
+                    <td>{{ drone.altitude }} m</td>
+                    <td>{{ drone.speed }} km/h</td>
+                    <td>{{ drone.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <br>
+
+    <a href="/" style="color:#2563eb;">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

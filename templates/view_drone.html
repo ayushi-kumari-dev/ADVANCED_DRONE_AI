@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drone Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1e3a8a;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            padding: 15px;
+            margin: 12px 0;
+            background: #f1f5f9;
+            border-radius: 8px;
+            font-size: 17px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Drone Details</h2>
+
+    <div class="detail">
+        <span class="label">Drone ID:</span>
+        {{ drone.id }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Drone Name:</span>
+        {{ drone.name }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Model:</span>
+        {{ drone.model }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Battery:</span>
+        {{ drone.battery }}%
+    </div>
+
+    <div class="detail">
+        <span class="label">Status:</span>
+        {{ drone.status }}
+    </div>
+
+    <a href="/database-drones">Back to Drone Records</a>
+
+</div>
+</body>
+</html>

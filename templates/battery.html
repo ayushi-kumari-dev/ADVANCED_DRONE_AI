@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battery Status | Drone AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .battery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .battery-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .battery-bar {
+            height: 14px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            margin: 18px 0;
+            overflow: hidden;
+        }
+
+        .battery-fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .battery-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .battery-status {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .low {
+            color: #dc2626;
+        }
+
+        .normal {
+            color: #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🚁 DRONE AI</h2>
+    <a href="/">Dashboard</a>
+    <a href="/drones">Drone Management</a>
+    <a href="/monitoring">Live Monitoring</a>
+    <a href="/gps">GPS Tracking</a>
+    <a href="/ai-detection">AI Detection</a>
+    <a href="/battery">Battery Status</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Battery Management</h1>
+            <p>Drone Battery Monitoring System</p>
+        </div>
+        <div class="system-status">● System Online</div>
+    </header>
+
+    <div class="welcome">
+        <h2>Battery Status Overview</h2>
+        <p>Monitor battery levels of all registered drones.</p>
+    </div>
+
+    <div class="battery-grid">
+
+        {% for drone in drones %}
+
+        <div class="battery-card">
+
+            <h2>{{ drone.name }}</h2>
+            <p>{{ drone.model }}</p>
+
+            <div class="battery-value">
+                {{ drone.battery }}%
+            </div>
+
+            <div class="battery-bar">
+                <div class="battery-fill"
+                     style="width: {{ drone.battery }}%;
+                     background: {% if drone.battery <= 30 %}#dc2626{% elif drone.battery <= 60 %}#f59e0b{% else %}#16a34a{% endif %};">
+                </div>
+            </div>
+
+            {% if drone.battery <= 30 %}
+                <p class="battery-status low">⚠ Low Battery</p>
+            {% else %}
+                <p class="battery-status normal">✓ Battery Normal</p>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <br>
+    <a href="/">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

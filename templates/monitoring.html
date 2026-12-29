@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Drone Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🚁 DRONE AI</h2>
+    <a href="/">Dashboard</a>
+    <a href="/drones">Drone Management</a>
+    <a href="/monitoring">Live Monitoring</a>
+    <a href="/gps">GPS Tracking</a>
+    <a href="/ai-detection">AI Detection</a>
+    <a href="#">Battery Status</a>
+    <a href="#">Flight History</a>
+    <a href="#">Reports</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Live Drone Monitoring</h1>
+            <p>Drone telemetry demonstration system</p>
+        </div>
+        <div class="system-status">● System Online</div>
+    </header>
+
+    <div class="welcome">
+        <h2>Drone Monitoring Center</h2>
+        <p>Monitor simulated drone performance and telemetry.</p>
+    </div>
+
+    <div class="section">
+        <h2>Drone Performance</h2>
+
+        {% for drone in drones %}
+
+        <div class="card" style="margin-bottom:20px;">
+
+            <h2>{{ drone.name }}</h2>
+
+            <p>Model: {{ drone.model }}</p>
+
+            <h3>Battery Level</h3>
+            <h1>{{ drone.battery }}%</h1>
+
+            <div style="background:#e2e8f0;height:12px;border-radius:10px;">
+                <div style="
+                    background:#2563eb;
+                    width:{{ drone.battery }}%;
+                    height:12px;
+                    border-radius:10px;">
+                </div>
+            </div>
+
+            <br>
+
+            <p>Altitude: {{ drone.altitude }} m</p>
+
+            <p>Speed: {{ drone.speed }} km/h</p>
+
+            <p>Status: {{ drone.status }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <a href="/" style="color:#2563eb;">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

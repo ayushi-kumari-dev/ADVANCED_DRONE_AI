@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Object Detection | Drone AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .upload-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .upload-box input {
+            margin: 20px 0;
+            padding: 10px;
+        }
+
+        .detect-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .detect-btn:hover {
+            background: #1e40af;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .result-image {
+            width: 100%;
+            max-width: 650px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+
+        .result-card h2,
+        .result-card h3 {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🚁 DRONE AI</h2>
+
+    <a href="/">Dashboard</a>
+    <a href="/drones">Drone Management</a>
+    <a href="/monitoring">Live Monitoring</a>
+    <a href="/gps">GPS Tracking</a>
+    <a href="/ai-detection">AI Detection</a>
+    <a href="#">Battery Status</a>
+    <a href="#">Flight History</a>
+    <a href="#">Reports</a>
+
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>AI Object Detection</h1>
+            <p>YOLOv8 Computer Vision System</p>
+        </div>
+
+        <div class="system-status">
+            ● AI System Online
+        </div>
+    </header>
+
+    <div class="welcome">
+        <h2>Intelligent Object Detection Center</h2>
+        <p>
+            Upload an image and let AI identify objects automatically.
+        </p>
+    </div>
+
+    <div class="upload-box">
+
+        <h2>Upload Image</h2>
+
+        <p>Select a JPG or PNG image for AI analysis.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="image"
+                accept=".jpg,.jpeg,.png"
+                required
+            >
+
+            <br>
+
+            <button type="submit" class="detect-btn">
+                Run AI Detection
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+    {% if image_path %}
+
+    <div class="result-card">
+
+        <h2>AI Detection Result</h2>
+
+        <img
+            src="{{ image_path }}"
+            class="result-image"
+            alt="Detected Image"
+        >
+
+        <h3>Detected Objects</h3>
+
+        {% if detected_items %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Object Name</th>
+                    <th>Confidence Score</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in detected_items %}
+
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.confidence }}%</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>No objects detected in this image.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/" style="color:#2563eb;">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
