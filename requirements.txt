@@ -1,5 +1,8 @@
 
+
 flask
-opencv-python
+gunicorn
+opencv-python-headless
 ultralytics
 numpy
+openpyxl
