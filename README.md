@@ -68,3 +68,12 @@ This project is available for educational and learning purposes.
 
 ### Drone Performance Analytics
 ![Performance](screenshots/drone-performance-analytics.webp)
+## 🤖 AI Object Detection
+
+Powered by YOLOv8 Computer Vision.
+
+![AI Detection](screenshots/ai-detection-overview.webp)
+
+### Detection Results
+
+![Detection Results](screenshots/ai-detection-results.webp)
