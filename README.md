@@ -58,3 +58,13 @@ Ayushi Kumari
 
 ## 📜 License
 This project is available for educational and learning purposes.
+## 📸 Project Screenshots
+
+### Dashboard Overview
+![Dashboard](screenshots/dashboard-overview.webp)
+
+### Battery Analytics
+![Battery Analytics](screenshots/dashboard-modules-and-battery.webp)
+
+### Drone Performance Analytics
+![Performance](screenshots/drone-performance-analytics.webp)
